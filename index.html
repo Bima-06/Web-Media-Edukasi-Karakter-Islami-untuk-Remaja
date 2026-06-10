@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AkhlaqGen — Elevate Your Character, Elegant & Islamic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+  /* ===================== CSS VARIABLES (WARM CREAM THEME) ===================== */
+  :root {
+    --bg-dark:    #F9F6F0; /* Warm Alabaster / Cream Base */
+    --bg-card:    #FFFFFF; 
+    --gold:       #A37F23; 
+    --gold-light: #5C4610; 
+    --text-white: #1F2937; 
+    --text-muted: #4B5563; 
+    --border-line:#ECE8DF; 
+    --nav-bg:     rgba(249, 246, 240, 0.8);
+    --section-alt:#F2EDE4; 
+    --footer-bg:  #EAE4D7; 
+
+    --font-display: 'Playfair Display', serif;
+    --font-body:    'Inter', sans-serif;
+
+    --radius-sm:  6px;
+    --radius-md:  12px;
+    --radius-lg:  20px;
+
+    --glow-gold: 0 4px 20px rgba(163, 127, 35, 0.12);
+    --glow-card: 0 4px 24px rgba(92, 70, 16, 0.04);
+  }
+
+  [data-theme="dark"] {
+    --bg-dark:    #0B1512; 
+    --bg-card:    #11201B; 
+    --gold:       #D4AF37; 
+    --gold-light: #F3E5AB; 
+    --text-white: #F3F4F6; 
+    --text-muted: #8FA399; 
+    --border-line:#1E352C; 
+    --nav-bg:     rgba(11, 21, 18, 0.75);
+    --section-alt:#09110E;
+    --footer-bg:  #060B09;
+    --glow-gold:  0 0 30px rgba(212, 175, 55, 0.15);
+    --glow-card:  0 4px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  /* ===================== RESET & BASE ===================== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    color: var(--text-white);
+    background: var(--bg-dark);
+    overflow-x: hidden;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* ===================== NAVBAR ===================== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 8vw; background: var(--nav-bg); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-line); transition: all 0.4s ease;
+  }
+  nav.scrolled { padding: 16px 8vw; background: var(--bg-dark); border-bottom-color: rgba(163, 127, 35, 0.2); }
+  .nav-logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--text-white); }
+  .nav-logo span { color: var(--gold); font-style: italic; }
+  .nav-right-wrap { display: flex; align-items: center; gap: 40px; }
+  .nav-links { display: flex; align-items: center; gap: 40px; list-style: none; }
+  .nav-links a { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+  .theme-toggle-btn { background: var(--bg-card); border: 1px solid var(--border-line); color: var(--text-white); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: var(--glow-card); }
+
+  /* ===================== LAYER 1: HERO ===================== */
+  #hero { min-height: 100vh; padding: 180px 8vw 100px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center; position: relative; }
+  #hero::before { content: ''; position: absolute; top: 0; right: 0; width: 45%; height: 100%; background: radial-gradient(circle at 70% 30%, rgba(163, 127, 35, 0.05) 0%, transparent 65%); pointer-events: none; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border-line); background: var(--bg-card); border-radius: 100px; padding: 6px 16px; font-size: 0.75rem; font-weight: 500; color: var(--gold); margin-bottom: 28px; box-shadow: var(--glow-card); }
+  .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+  .hero-headline { font-family: var(--font-display); font-size: clamp(2.8rem, 5vw, 4.2rem); font-weight: 600; line-height: 1.15; color: var(--text-white); margin-bottom: 24px; }
+  .hero-headline span.highlight { font-style: italic; font-weight: 400; color: var(--gold); }
+  .hero-sub { font-size: 1rem; line-height: 1.8; color: var(--text-muted); max-width: 540px; font-weight: 300; }
+  
+  /* PREMIUM MODULAR EMBLEM */
+  .hero-visual { display: flex; justify-content: center; align-items: center; position: relative; }
+  .hero-svg-wrap { width: 100%; max-width: 420px; aspect-ratio: 1; transform-origin: center; }
+  .hero-svg-wrap circle { stroke: var(--text-white); opacity: 0.15; }
+  .hero-svg-wrap .gold-stroke { stroke: var(--gold); opacity: 0.85; transition: stroke 0.4s; }
+  
+  /* Putaran Halus Lambang */
+  .rotate-slow { animation: luxurySpin 140s linear infinite; }
+  .rotate-reverse { animation: luxurySpinReverse 90s linear infinite; }
+  @keyframes luxurySpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes luxurySpinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+  /* UTILITY FOR INTERNAL INTERACTION ACTION */
+  .btn-primary { background: var(--gold); color: var(--bg-dark); padding: 16px 36px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; transition: all 0.3s ease; box-shadow: var(--glow-gold); }
+  .btn-primary:hover { transform: translateY(-3px); filter: brightness(1.1); }
+
+  /* ===================== COMMON SECTIONS ===================== */
+  section { padding: 120px 8vw; position: relative; border-bottom: 1px solid var(--border-line); }
+  .section-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); margin-bottom: 16px; display: block; }
+  .section-title { font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 600; color: var(--text-white); margin-bottom: 16px; }
+  .section-desc { font-size: 1rem; color: var(--text-muted); font-weight: 300; line-height: 1.7; max-width: 580px; margin-bottom: 64px; }
+
+  /* ===================== LAYER 2: DALIL PONDASI ===================== */
+  #dalil-section { background: var(--section-alt); }
+  .dalil-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .dalil-card { background: var(--bg-card); border: 1px solid var(--border-line); padding: 40px; border-radius: var(--radius-md); box-shadow: var(--glow-card); }
+  .arabic-text { font-family: 'Playfair Display', serif; font-size: 1.8rem; text-align: right; dir: rtl; margin-bottom: 20px; color: var(--gold); line-height: 1.6; }
+  .dalil-translation { font-size: 0.95rem; line-height: 1.6; font-style: italic; color: var(--text-white); margin-bottom: 12px; }
+  .dalil-source { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* ===================== LAYER 3: JURNAL & ARTIKEL ===================== */
+  #trending { background: var(--bg-dark); }
+  .trending-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+  .see-all { font-size: 0.9rem; color: var(--gold); font-weight: 600; cursor: pointer; border: 1px solid var(--gold); background: transparent; padding: 10px 20px; border-radius: var(--radius-sm); transition: all 0.3s; font-family: inherit; }
+  .see-all:hover { background: var(--gold); color: var(--bg-dark); }
+  .cards-carousel { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 32px; }
+  .article-card { background: var(--bg-card); border: 1px solid var(--border-line); border-radius: var(--radius-md); padding: 32px; box-shadow: var(--glow-card); transition: all 0.4s ease; cursor: pointer; }
+  .article-card:hover { transform: translateY(-8px); border-color: var(--gold); }
+  .card-tags { display: flex; justify-content: space-between; margin-bottom: 24px; }
+  .tag { font-size: 0.65rem; font-weight: 600; color: var(--gold); text-transform: uppercase; }
+  .card-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--text-white); margin-bottom: 12px; }
+  .card-excerpt { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 28px; }
+  .card-meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--border-line); padding-top: 16px; align-items: center; }
+  .read-badge { color: var(--gold); font-weight: 600; }
+
+  /* ===================== PREMIUM MODAL READER OVERLAY ===================== */
+  .reader-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--bg-dark); z-index: 10000; display: none;
+    overflow-y: auto; padding: 120px 20vw 80px;
+  }
+  .reader-close-btn {
+    position: fixed; top: 40px; left: 8vw; background: var(--bg-card);
+    border: 1px solid var(--border-line); padding: 12px 24px; border-radius: var(--radius-sm);
+    font-size: 0.85rem; font-weight: 600; color: var(--text-white); cursor: pointer;
+    box-shadow: var(--glow-card); transition: all 0.2s;
+  }
+  .reader-close-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .reader-content-wrap { max-width: 740px; margin: 0 auto; }
+  .reader-meta { font-size: 0.8rem; font-weight: 600; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+  .reader-title { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.2rem); color: var(--text-white); line-height: 1.2; margin-bottom: 32px; }
+  .reader-body { font-size: 1.05rem; line-height: 1.9; color: var(--text-white); opacity: 0.9; font-weight: 300; }
+  .reader-body p { margin-bottom: 24px; text-align: justify; }
+  
+  .source-box {
+    margin-top: 40px; border-top: 1px solid var(--border-line); padding-top: 24px;
+    font-size: 0.9rem; color: var(--text-muted);
+  }
+  .source-box a { color: var(--gold); font-weight: 600; text-decoration: underline; }
+  .source-box a:hover { filter: brightness(1.2); }
+
+  /* ===================== LAYER 4: KUIS INTERAKTIF ===================== */
+  #quiz-section { background: var(--section-alt); }
+  .quiz-container { max-width: 700px; margin: 0 auto; background: var(--bg-card); border: 1px solid var(--border-line); border-radius: var(--radius-lg); padding: 48px; box-shadow: var(--glow-card); }
+  .quiz-progress { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 12px; font-weight: 600; }
+  .quiz-question { font-family: var(--font-display); font-size: 1.5rem; color: var(--text-white); margin-bottom: 32px; line-height: 1.4; }
+  .quiz-options { display: flex; flex-direction: column; gap: 16px; }
+  .quiz-opt-btn { background: var(--bg-dark); border: 1px solid var(--border-line); padding: 18px 24px; text-align: left; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 0.95rem; color: var(--text-white); cursor: pointer; transition: all 0.2s ease; }
+  .quiz-opt-btn:hover { border-color: var(--gold); background: rgba(163, 127, 35, 0.04); }
+  .quiz-opt-btn.correct { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+  .quiz-opt-btn.wrong { background: #FEE2E2; border-color: #EF4444; color: #991B1B; }
+  .quiz-result { text-align: center; }
+  .quiz-result h3 { font-family: var(--font-display); font-size: 2rem; color: var(--text-white); margin-bottom: 16px; }
+  .quiz-result p { color: var(--text-muted); margin-bottom: 32px; }
+
+  /* ===================== FOOTER ===================== */
+  footer { background: var(--footer-bg); padding: 80px 8vw 40px; border-top: 1px solid var(--border-line); color: var(--text-muted); }
+  .footer-top { display: grid; grid-template-columns: 1.5fr 1fr; gap: 64px; margin-bottom: 40px; }
+  .footer-brand .nav-logo { font-size: 1.8rem; color: var(--text-white); }
+  .footer-tagline { font-size: 0.85rem; line-height: 1.7; margin: 20px 0 0; }
+  .footer-bottom { border-top: 1px solid var(--border-line); padding-top: 32px; display: flex; justify-content: space-between; font-size: 0.75rem; }
+
+  /* Animations */
+  .animate-on-scroll { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  .animate-on-scroll.in-view { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1024px) {
+    #hero { grid-template-columns: 1fr; text-align: center; }
+    .hero-badge, .hero-sub { justify-content: center; margin-left: auto; margin-right: auto; }
+    .dalil-grid, .footer-top { grid-template-columns: 1fr; }
+    .reader-overlay { padding: 120px 8vw 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">Akhlaq<span>Gen</span></div>
+  <div class="nav-right-wrap">
+    <ul class="nav-links">
+      <li><a href="#dalil-section">Pondasi</a></li>
+      <li><a href="#trending">Artikel</a></li>
+      <li><a href="#quiz-section">Kuis</a></li>
+    </ul>
+    <button class="theme-toggle-btn" id="themeToggle">☀️</button>
+  </div>
+</nav>
+
+<!-- LAYER 1: HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-badge"><span class="dot"></span> Platform Edukasi Karakter Islami Modern</div>
+    <h1 class="hero-headline">Seni Menemukan<br> Kedamaian Diri & <br><span class="highlight">Karakter Mulia.</span></h1>
+    <p class="hero-sub">AkhlaqGen dirancang khusus untuk membantu Anda menavigasi tantangan modernitas, merawat kesehatan mental, dan memperdalam spiritualitas secara elegan dan esensial. 🌱</p>
+  </div>
+  
+  <!-- LAMBANG GEOMETRI ISLAMI (SEPERTI DI image_dfee5d.jpg) -->
+  <div class="hero-visual">
+    <svg class="hero-svg-wrap" viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="180" stroke-width="1" stroke-dasharray="4 4"/>
+      <circle cx="200" cy="200" r="165" stroke-width="0.75"/>
+      
+      <!-- Group Bintang 8 Penjuru Luar -->
+      <g class="rotate-slow" style="transform-origin: 200px 200px;">
+        <rect class="gold-stroke" x="80" y="80" width="240" height="240" stroke-width="1.5" rx="2"/>
+        <rect class="gold-stroke" x="80" y="80" width="240" height="240" stroke-width="1.5" rx="2" transform="rotate(45 200 200)"/>
+        <circle cx="200" cy="200" r="120" stroke-width="0.5" stroke-dasharray="2 6"/>
+      </g>
+      
+      <!-- Group Pola Geometri Tengah -->
+      <g class="rotate-reverse" style="transform-origin: 200px 200px;">
+        <circle cx="200" cy="200" r="90" class="gold-stroke" stroke-width="1"/>
+        <polygon points="200,110 245,200 200,290 155,200" class="gold-stroke" stroke-width="1" opacity="0.5"/>
+        <polygon points="200,110 245,200 200,290 155,200" class="gold-stroke" stroke-width="1" opacity="0.5" transform="rotate(90 200 200)"/>
+      </g>
+      
+      <!-- Inti Pusat Jantung Ornamen -->
+      <circle cx="200" cy="200" r="45" class="gold-stroke" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="35" stroke-width="0.5"/>
+      <polygon points="200,175 207,193 225,200 207,207 200,225 193,207 175,200 193,193" fill="var(--gold)"/>
+      <circle cx="200" cy="200" r="4" fill="var(--bg-dark)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- LAYER 2: DALIL PONDASI -->
+<section id="dalil-section">
+  <span class="section-label">The Foundation</span>
+  <h2 class="section-title">Pilar Karakter & Edukasi Jiwa</h2>
+  <p class="section-desc">Pondasi wahyu yang mendasari pentingnya transformasi moral, pembersihan hati, dan esensi media edukasi bagi generasi muda.</p>
+  
+  <div class="dalil-grid animate-on-scroll">
+    <div class="dalil-card">
+      <div class="arabic-text">إِنَّمَا بُعِثْتُ لِأُتَمِّمَ صَالِحَ الْأَخْلَاقِ</div>
+      <p class="dalil-translation">"Sesungguhnya aku diutus hanya untuk menyempurnakan kesalehan akhlak."</p>
+      <div class="dalil-source">HR. Ahmad — Esensi Edukasi Karakter</div>
+    </div>
+    <div class="dalil-card">
+      <div class="arabic-text">مَا مِنْ شَيْءٍ أَثْقَلُ فِي مِيزَانِ الْمُؤْمِنِ يَوْMَ الْقِيَامَةِ مِنْ حُسْنِ الْخُلُقِ</div>
+      <p class="dalil-translation">"Tidak ada sesuatu pun yang lebih berat dalam timbangan seorang mukmin pada hari kiamat daripada akhlak yang baik."</p>
+      <div class="dalil-source">HR. Tirmidzi — Bobot Karakter Mulia</div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYER 3: JURNAL & ARTIKEL -->
+<section id="trending">
+  <div class="trending-header">
+    <div>
+      <span class="section-label">Selected Journal</span>
+      <h2 class="section-title">Esensi Pikiran Hari Ini</h2>
+    </div>
+    <button class="see-all" id="loadMoreBtn" onclick="toggleMoreArticles()">Lainnya →</button>
+  </div>
+
+  <div class="cards-carousel animate-on-scroll" id="articlesGrid">
+    <!-- Di-render dinamis oleh JS -->
+  </div>
+</section>
+
+<!-- FULL-SCREEN MODAL READER -->
+<div class="reader-overlay" id="articleReader">
+  <button class="reader-close-btn" onclick="closeReader()">← Kembali</button>
+  <div class="reader-content-wrap">
+    <div class="reader-meta" id="readMeta">TAG</div>
+    <h1 class="reader-title" id="readTitle">Judul Artikel</h1>
+    <div class="reader-body" id="readBody"></div>
+    <div class="source-box" id="readSource"></div>
+  </div>
+</div>
+
+<!-- LAYER 4: KUIS INTERAKTIF -->
+<section id="quiz-section">
+  <span class="section-label">Interactive Evaluation</span>
+  <h2 class="section-title">Uji Pemahaman Karakter</h2>
+  <p class="section-desc">Evaluasi pemahaman Anda secara langsung mengenai materi dalil akhlak dan artikel kesehatan mental yang telah dipelajari.</p>
+
+  <div class="quiz-container animate-on-scroll" id="quizBox">
+    <div class="quiz-progress" id="quizProg">Pertanyaan 1 dari 3</div>
+    <div class="quiz-question" id="quizQuest">Menurut Hadis Riwayat Ahmad, apa tujuan utama Rasulullah ﷺ diutus ke dunia?</div>
+    <div class="quiz-options" id="quizOpts"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand"><div class="nav-logo">Akhlaq<span>Gen</span></div><p class="footer-tagline">Membentuk peradaban pemuda Muslim masa depan melalui keindahan karakter.</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 AkhlaqGen. Elegant Craftsmanship for Islamic Education.</p></div>
+</footer>
+
+<!-- ======================== CORE ENGINE & LOGIC ======================== -->
+<script>
+  const articlesDatabase = [
+    {
+      title: "Mengatasi FOMO ala Rasulullah ﷺ",
+      tag: "Self Growth",
+      excerpt: "Menghadapi tekanan digital dan tren media sosial dengan melatih ketenangan jiwa (Qana'ah) berbasis tuntunan nabawi.",
+      time: "3 Menit Baca",
+      sourceName: "Jurnal Ilmu Perilaku Islami (UIN)",
+      sourceUrl: "https://journal.uin-suka.ac.id/",
+      body: `<p>Di era digital, <i>Fear of Missing Out</i> (FOMO) atau ketakutan tertinggal dari tren menjadi pemicu utama kecemasan remaja. Kita selalu disuguhkan pencapaian orang lain di media sosial yang tampak tanpa cela.</p>
+             <p>Rasulullah ﷺ berabad-abad lalu telah memberikan penawar mental terbaik melalui konsep <b>Qana'ah</b> (merasa kecukupan atas apa yang dimiliki). Beliau bersabda, <i>"Lihatlah orang yang berada di bawahmu dan jangan melihat orang yang berada di atasmu, karena itu lebih layak agar kalian tidak mengufuri nikmat Allah."</i> (HR. Muslim).</p>
+             <p>Dengan membatasi pandangan dari gaya hidup fana orang lain dan berfokus pada potensi spiritual diri, jiwa akan menemukan titik kedamaian hakiki yang tidak bisa diperoleh dari validasi semu dunia siber.</p>`
+    },
+    {
+      title: "Seni Menjaga Hubungan Sosial",
+      tag: "Lifestyle",
+      excerpt: "Membangun ekosistem pertemanan yang tulus, bernilai tinggi, dan menjauhi toxic relationship demi kesehatan mental.",
+      time: "5 Menit Baca",
+      sourceName: "Journal of Muslim Mental Health",
+      sourceUrl: "https://journals.publishing.umich.edu/jmmh/",
+      body: `<p>Hubungan sosial bagi remaja bukan sekadar ajang kumpul, melainkan pembentuk identitas diri. Namun, terjebak dalam lingkaran pertemanan yang toksik (<i>toxic relationship</i>) dapat merusak kestabilan psikologis secara permanen.</p>
+             <p>Islam menganjurkan kita bersikap selektif dalam memilih lingkar pertemanan inti tanpa harus memusuhi lingkungan luar. Rasulullah ﷺ mengibaratkan teman yang baik seperti penjual minyak wangi—kamu akan kecipratan harumnya, sementara teman buruk bagai tukang pandai besi yang berisiko memercikkan api membakar bajumu.</p>
+             <p>Batasan sosial yang tegas (<i>healthy boundaries</i>) yang dipadukan dengan kesantunan komunikasi adalah kunci menjaga kesehatan mental sekaligus mempertahankan kehormatan akhlak.</p>`
+    },
+    {
+      title: "Insecurity vs Praktik Rasa Syukur",
+      tag: "Faith",
+      excerpt: "Bagaimana pandangan Al-Qur'an memandang standar fisik manusiawi dan mengubah rasa minder menjadi energi positif.",
+      time: "4 Menit Baca",
+      sourceName: "Jurnal Studi Al-Qur'an & Pemikiran Islam",
+      sourceUrl: "https://journal.ptiq.ac.id/",
+      body: `<p>Rasa minder atau <i>insecurity</i> sering kali muncul saat fisik, pencapaian akademik, atau status sosial kita tidak memenuhi 'standar umum' buatan industri modern.</p>
+             <p>Al-Qur'an menegaskan dalam Surah At-Tin ayat 4 bahwa manusia diciptakan dalam bentuk yang sebaik-baiknya (<i>Ahsani Taqwim</i>). Kecantikan sejati di mata Sang Pencipta bukanlah simetri fisik atau sandangan bermerek, melainkan ketakwaan dan kebersihan hati.</p>
+             <p>Mengubah rasa <i>insecure</i> menjadi bersyukur dapat dilatih secara saintifik dengan mengeksplorasi kelebihan unik diri, serta menyadari bahwa setiap hamba memiliki garis takdir perjuangannya masing-masing.</p>`
+    },
+    {
+      title: "Dampak Media Edukasi Karakter Bagi Remaja",
+      tag: "Education",
+      excerpt: "Studi literatur mengenai efektivitas penyampaian nilai moral lewat visual interaktif dan media modern pada Gen Z.",
+      time: "6 Menit Baca",
+      sourceName: "Jurnal Pendidikan Karakter (UNY)",
+      sourceUrl: "https://journal.uny.ac.id/index.php/jpka",
+      body: `<p>Metode doktrinasi kaku sudah tidak relevan lagi untuk membangun karakter remaja masa kini. Riset menunjukkan bahwa internalisasi nilai moral jauh lebih efektif jika disampaikan melalui perantara media digital interaktif, komik web, dan gamifikasi kuis.</p>
+             <p>Pendekatan multimedia ini menurunkan resistensi psikologis remaja terhadap materi keagamaan, karena memicu hormon dopamin yang sehat dan menciptakan pengalaman belajar yang menyenangkan sekaligus kontemplatif.</p>`
+    },
+    {
+      title: "Menjaga Fokus di Tengah Distraksi Digital",
+      tag: "Productivity",
+      excerpt: "Strategi praktis melatih ketajaman berpikir dan menjauhi kecanduan gadget lewat konsep tadabur dan khusyuk.",
+      time: "5 Menit Baca",
+      sourceName: "International Journal of Islamic Applications",
+      sourceUrl: "https://mji.ui.ac.id/",
+      body: `<p>Notifikasi konstan, video berdurasi pendek, dan algoritma media sosial dirancang sengaja untuk memecah perhatian kita. Akibatnya, banyak remaja kesulitan fokus saat belajar ataupun beribadah.</p>
+             <p>Latihan fokus terbaik dalam Islam dapat diadaptasi dari esensi <b>Khusyuk</b>. Khusyuk adalah kesadaran penuh (<i>mindfulness</i>) di mana pikiran, tubuh, dan hati berada di satu titik waktu yang sama.</p>
+             <p>Menerapkan detoks digital secara berkala—misalnya mematikan ponsel 1 jam sebelum tidur—memberikan ruang bagi jaringan saraf otak untuk memulihkan daya konsentrasi secara alami.</p>`
+    }
+  ];
+
+  let showingAllArticles = false;
+
+  function renderArticles() {
+    const grid = document.getElementById('articlesGrid');
+    grid.innerHTML = '';
+    const limit = showingAllArticles ? articlesDatabase.length : 3;
+    
+    for (let i = 0; i < limit; i++) {
+      const art = articlesDatabase[i];
+      grid.innerHTML += `
+        <div class="article-card" onclick="readArticle(${i})">
+          <div class="card-tags"><span class="tag">${art.tag}</span></div>
+          <h3 class="card-title">${art.title}</h3>
+          <p class="card-excerpt">${art.excerpt}</p>
+          <div class="card-meta">
+            <span>⏱ ${art.time}</span>
+            <span class="read-badge">Baca Detail →</span>
+          </div>
+        </div>
+      `;
+    }
+    const btn = document.getElementById('loadMoreBtn');
+    btn.textContent = showingAllArticles ? "Sembunyikan ↑" : "Lainnya →";
+  }
+
+  function toggleMoreArticles() {
+    showingAllArticles = !showingAllArticles;
+    renderArticles();
+    if(!showingAllArticles) {
+      document.getElementById('trending').scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  function readArticle(index) {
+    const article = articlesDatabase[index];
+    document.getElementById('readMeta').textContent = article.tag;
+    document.getElementById('readTitle').textContent = article.title;
+    document.getElementById('readBody').innerHTML = article.body;
+    document.getElementById('readSource').innerHTML = `Sumber Ilmiah Asli: <a href="${article.sourceUrl}" target="_blank">${article.sourceName} ↗</a>`;
+    document.getElementById('articleReader').style.display = 'block';
+    document.body.style.overflow = 'hidden'; 
+  }
+
+  function closeReader() {
+    document.getElementById('articleReader').style.display = 'none';
+    document.body.style.overflow = 'auto'; 
+  }
+
+  // THEME SWITCHER
+  const themeToggleBtn = document.getElementById('themeToggle');
+  themeToggleBtn.addEventListener('click', () => {
+    if (document.documentElement.getAttribute('data-theme') === 'dark') {
+      document.documentElement.removeAttribute('data-theme');
+      themeToggleBtn.textContent = '☀️';
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      themeToggleBtn.textContent = '🌙';
+    }
+  });
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('in-view'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+  // KUIS ENGINE
+  const quizData = [
+    {
+      q: "Menurut Hadis Riwayat Ahmad pada materi Pondasi, apa misi utama diutusnya Rasulullah ﷺ?",
+      o: ["Membangun peradaban megah", "Menyempurnakan kesalehan akhlak", "Mengembangkan sistem ekonomi", "Mengajarkan seni bela diri"],
+      a: 1
+    },
+    {
+      q: "Berdasarkan artikel jurnal, sikap utama apa yang harus dilatih untuk mengatasi FOMO di era digital?",
+      o: ["Qana'ah (merasa cukup & tenang)", "Membeli gadget versi terbaru", "Menghapus seluruh akun sosial media", "Mengikuti tren yang sedang viral"],
+      a: 0
+    },
+    {
+      q: "Menurut Surah At-Tin ayat 4 yang dibahas dalam jurnal, kecantikan sejati seorang manusia diukur dari...",
+      o: ["Simetri fisik wajah", "Popularitas sosial", "Ketakwaan dan kebersihan hati", "Gaya busana bermerek"],
+      a: 2
+    }
+  ];
+
+  let currentIdx = 0; let score = 0;
+
+  function loadQuiz() {
+    if (currentIdx < quizData.length) {
+      document.getElementById('quizProg').textContent = `Pertanyaan ${currentIdx + 1} dari ${quizData.length}`;
+      document.getElementById('quizQuest').textContent = quizData[currentIdx].q;
+      const optsContainer = document.getElementById('quizOpts');
+      optsContainer.innerHTML = '';
+      
+      quizData[currentIdx].o.forEach((opt, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt-btn';
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(index, btn);
+        optsContainer.appendChild(btn);
+      });
+    } else {
+      showResult();
+    }
+  }
+
+  function checkAnswer(selected, btn) {
+    const correct = quizData[currentIdx].a;
+    const allBtns = document.querySelectorAll('.quiz-opt-btn');
+    allBtns.forEach(b => b.disabled = true);
+
+    if (selected === correct) {
+      btn.classList.add('correct');
+      score++;
+    } else {
+      btn.classList.add('wrong');
+      allBtns[correct].classList.add('correct');
+    }
+
+    setTimeout(() => {
+      currentIdx++;
+      loadQuiz();
+    }, 1500);
+  }
+
+  function showResult() {
+    const container = document.getElementById('quizBox');
+    container.innerHTML = `
+      <div class="quiz-result">
+        <h3>Kuis Selesai! ✨</h3>
+        <p>Anda menjawab benar <strong>${score}</strong> dari ${quizData.length} pertanyaan.</p>
+        <button class="btn-primary" onclick="restartQuiz()">Coba Lagi</button>
+      </div>
+    `;
+  }
+
+  function restartQuiz() {
+    currentIdx = 0; score = 0;
+    const container = document.getElementById('quizBox');
+    container.innerHTML = `
+      <div class="quiz-progress" id="quizProg"></div>
+      <div class="quiz-question" id="quizQuest"></div>
+      <div class="quiz-options" id="quizOpts"></div>
+    `;
+    loadQuiz();
+  }
+
+  renderArticles();
+  loadQuiz();
+</script>
+</body>
+</html>
